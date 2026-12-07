@@ -6,60 +6,196 @@
   <title>Father's Coffee</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: Tahoma, Arial, sans-serif;
       background: #1b120e;
       color: #fff8f2;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      margin: 0;
       padding: 20px;
     }
     .card {
       background: #2b1d17;
       border: 1px solid #4a3329;
-      border-radius: 16px;
-      padding: 28px 22px;
-      max-width: 420px;
+      border-radius: 18px;
+      padding: 26px 20px;
+      max-width: 440px;
       width: 100%;
-      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    button {
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: #3d2920;
+      color: #f3c69f;
+      border: 1px solid #694838;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #e4cbb6;
+      line-height: 1.6;
+    }
+    .btn-primary {
       background: #783af5;
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 16px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: bold;
       cursor: pointer;
       width: 100%;
-      margin-top: 14px;
+      margin-top: 8px;
     }
-    button:hover {
+    .btn-primary:hover {
       background: #6327dc;
     }
     #status {
-      margin-top: 16px;
-      font-size: 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #1f1410;
+      border: 1px solid #3c2921;
+      font-size: 13px;
       line-height: 1.6;
       color: #f3d9c3;
+      text-align: center;
       word-break: break-word;
+    }
+    .section-title {
+      font-size: 16px;
+      margin: 20px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #432e25;
+      color: #ffd8b5;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #221611;
+      border: 1px solid #3d2a22;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .item-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff8f2;
+    }
+    .item-desc {
+      font-size: 12px;
+      color: #d6b89f;
+      margin-top: 3px;
+    }
+    .item-price {
+      font-size: 14px;
+      font-weight: bold;
+      color: #f5b971;
+      white-space: nowrap;
+    }
+    .btn-select {
+      background: #4b3126;
+      color: #fff8f2;
+      border: 1px solid #744c3b;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-select:hover {
+      background: #614032;
+    }
+    .order-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #1a110d;
+      border: 1px dashed #6e4a39;
+      font-size: 13px;
+      color: #ffe6cf;
+      text-align: center;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Father's Coffee</h1>
-    <p>سجّل دخولك بحساب Pi لبدء تجربة التطبيق على Testnet.</p>
-    <button id="pi-login-btn" type="button">تسجيل الدخول عبر Pi</button>
-    <div id="status">في انتظار الضغط على الزر...</div>
+    <div class="header">
+      <div class="badge">Pi Testnet Preview</div>
+      <h1>Father's Coffee</h1>
+      <p class="subtitle">تطبيق تجريبي لقائمة مشروبات القهوة وتسجيل الدخول عبر حساب Pi.</p>
+    </div>
+
+    <button id="pi-login-btn" class="btn-primary" type="button">تسجيل الدخول عبر Pi</button>
+    <div id="status">في انتظار تسجيل الدخول بحساب Pi...</div>
+
+    <h2 class="section-title">قائمة القهوة (Testnet Menu)</h2>
+
+    <div class="menu-item">
+      <div>
+        <div class="item-name">قهوة تركي أصلية</div>
+        <div class="item-desc">محمصة بعناية بمذاق شرقي غني</div>
+      </div>
+      <div style="text-align: left;">
+        <div class="item-price">1.5 Pi</div>
+        <button class="btn-select" type="button" onclick="selectDrink('قهوة تركي أصلية', '1.5 Pi')">اختيار</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div>
+        <div class="item-name">إسبريسو مزدوج</div>
+        <div class="item-desc">جرعة مركزة بقوام كريمي كثيف</div>
+      </div>
+      <div style="text-align: left;">
+        <div class="item-price">2.0 Pi</div>
+        <button class="btn-select" type="button" onclick="selectDrink('إسبريسو مزدوج', '2.0 Pi')">اختيار</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div>
+        <div class="item-name">لاتيه بالحليب</div>
+        <div class="item-desc">إسبريسو متوازن مع حليب مبخر ناعم</div>
+      </div>
+      <div style="text-align: left;">
+        <div class="item-price">2.5 Pi</div>
+        <button class="btn-select" type="button" onclick="selectDrink('لاتيه بالحليب', '2.5 Pi')">اختيار</button>
+      </div>
+    </div>
+
+    <div id="order-summary" class="order-box">
+      لم يتم اختيار مشروب بعد. اضغط على «اختيار» لتجربة تحديد طلب.
+    </div>
   </div>
 
   <script>
     const statusEl = document.getElementById("status");
     const loginBtn = document.getElementById("pi-login-btn");
+    const orderSummaryEl = document.getElementById("order-summary");
+    let currentUser = null;
 
     if (window.Pi) {
       window.Pi.init({ version: "2.0", sandbox: true });
@@ -69,6 +205,12 @@
 
     function onIncompletePaymentFound(payment) {
       statusEl.textContent = "توجد عملية دفع غير مكتملة رقم: " + (payment.identifier || "");
+    }
+
+    function selectDrink(name, price) {
+      const userLabel = currentUser ? " (" + currentUser + ")" : " (زائر / Testnet)";
+      orderSummaryEl.textContent =
+        "المشروب المختار: " + name + " — السعر التجريبي: " + price + userLabel;
     }
 
     loginBtn.addEventListener("click", async () => {
@@ -81,10 +223,11 @@
       try {
         const scopes = ["username"];
         const authResult = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
-        const username = authResult?.user?.username || "مستخدم Pi";
-        statusEl.textContent = "تم تسجيل الدخول بنجاح — أهلاً بك يا " + username;
+        currentUser = authResult?.user?.username || "مستخدم Pi";
+        statusEl.textContent = "تم تسجيل الدخول بنجاح — أهلاً بك يا " + currentUser;
       } catch (err) {
-        statusEl.textContent = "لم يكتمل تسجيل الدخول: " + (err?.message || "تحقق من فتح الصفحة داخل Pi Browser");
+        statusEl.textContent =
+          "لم يكتمل تسجيل الدخول: " + (err?.message || "تحقق من فتح الصفحة داخل Pi Browser");
       }
     });
   </script>
