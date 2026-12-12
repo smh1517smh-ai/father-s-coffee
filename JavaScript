@@ -1,0 +1,29 @@
+async function payOne(name, price){
+  try{
+    if(!window.Pi){ alert('Open in Pi Browser'); return; }
+    const amount = parseFloat(Number(price).toFixed(2));
+    await window.Pi.createPayment({ amount: amount, memo: "Father's Coffee - " + name, metadata: { item: name, total: amount } }, {
+      onReadyForServerApproval: async function(id){
+        await fetch('/api/approve', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id }) });
+      },
+      onReadyForServerCompletion: async function(id, txid){
+        await fetch('/api/complete', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id, txid: txid }) });
+        alert(curLang==='ar' ? 'تم الدفع بنجاح! شكرا ليك' : 'Payment successful! Thank you');
+      },
+      onCancel: function(){ alert('Cancelled'); },
+      onError: function(err){ alert('Payment error: ' + err); }
+    });
+  }catch(e){ alert('Login first'); }
+}
+
+async function sendReward(){
+  try{
+    if(!window.Pi){ alert('Open in Pi Browser'); return; }
+    await window.Pi.createPayment({ amount: 0.1, memo: "Father's Coffee test reward", metadata: { type: "reward" } }, {
+      onReadyForServerApproval: async (id) => { await fetch('/api/approve', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id }) }); },
+      onReadyForServerCompletion: async (id, txid) => { await fetch('/api/complete', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id, txid }) }); alert("Done! " + txid); },
+      onCancel: () => alert("Cancelled"),
+      onError: (e) => alert(e)
+    });
+  }catch(e){ alert(e); }
+}
