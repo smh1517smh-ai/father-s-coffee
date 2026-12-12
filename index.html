@@ -1,235 +1,130 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Father's Coffee</title>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #1b120e;
-      color: #fff8f2;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .card {
-      background: #2b1d17;
-      border: 1px solid #4a3329;
-      border-radius: 18px;
-      padding: 26px 20px;
-      max-width: 440px;
-      width: 100%;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .badge {
-      display: inline-block;
-      background: #3d2920;
-      color: #f3c69f;
-      border: 1px solid #694838;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: 26px;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #e4cbb6;
-      line-height: 1.6;
-    }
-    .btn-primary {
-      background: #783af5;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 8px;
-    }
-    .btn-primary:hover {
-      background: #6327dc;
-    }
-    #status {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #1f1410;
-      border: 1px solid #3c2921;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #f3d9c3;
-      text-align: center;
-      word-break: break-word;
-    }
-    .section-title {
-      font-size: 16px;
-      margin: 20px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #432e25;
-      color: #ffd8b5;
-    }
-    .menu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #221611;
-      border: 1px solid #3d2a22;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      gap: 10px;
-    }
-    .item-name {
-      font-size: 15px;
-      font-weight: bold;
-      color: #fff8f2;
-    }
-    .item-desc {
-      font-size: 12px;
-      color: #d6b89f;
-      margin-top: 3px;
-    }
-    .item-price {
-      font-size: 14px;
-      font-weight: bold;
-      color: #f5b971;
-      white-space: nowrap;
-    }
-    .btn-select {
-      background: #4b3126;
-      color: #fff8f2;
-      border: 1px solid #744c3b;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-select:hover {
-      background: #614032;
-    }
-    .order-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #1a110d;
-      border: 1px dashed #6e4a39;
-      font-size: 13px;
-      color: #ffe6cf;
-      text-align: center;
-      line-height: 1.6;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Father's Coffee - قهوة بابا</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>Pi.init({version:"2.0", sandbox:false});</script>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;background:#F5EFE6;color:#2B1A0E}
+.header{background:#2B1A0E;color:#F5EFE6;text-align:center;padding:20px 10px 16px}
+.header h1{margin:0;font-size:28px}
+.header p{margin:4px 0 0;font-size:18px;color:#D9B36A}
+.pi{font-size:12px;background:#D9B36A;color:#2B1A0E;display:inline-block;padding:4px 10px;border-radius:20px;margin-top:10px;font-weight:bold}
+.login{margin:14px;background:#fff;border:1px solid #E8DCC8;border-radius:14px;padding:14px;text-align:center}
+.login button{background:#2B1A0E;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
+.tabs{display:flex;gap:10px;padding:0 14px}
+.tabs button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#E8DCC8;color:#2B1A0E}
+.tabs button.active{background:#2B1A0E;color:#F5EFE6}
+.section{padding:14px}
+.card{background:#fff;border:1px solid #E8DCC8;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.card h3{margin:0;font-size:17px}
+.card p{margin:5px 0 0;color:#7A6A58;font-size:13px}
+.price{color:#B48A2F;font-weight:bold;font-size:16px}
+.pay{background:#2B1A0E;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin-top:8px;font-weight:bold}
+.note{text-align:center;color:#7A6A58;font-size:13px}
+.hidden{display:none}
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
-      <div class="badge">Pi Testnet Preview</div>
-      <h1>Father's Coffee</h1>
-      <p class="subtitle">تطبيق تجريبي لقائمة مشروبات القهوة وتسجيل الدخول عبر حساب Pi.</p>
-    </div>
 
-    <button id="pi-login-btn" class="btn-primary" type="button">تسجيل الدخول عبر Pi</button>
-    <div id="status">في انتظار تسجيل الدخول بحساب Pi...</div>
+<div class="header">
+<h1>Father's Coffee</h1>
+<p>قهوة بابا</p>
+<div class="pi">Pi Mainnet</div>
+</div>
 
-    <h2 class="section-title">قائمة القهوة (Testnet Menu)</h2>
+<div class="login">
+<div id="user-name">سجل دخولك عشان تطلب</div>
+<button onclick="login()">تسجيل الدخول عبر Pi</button>
+</div>
 
-    <div class="menu-item">
-      <div>
-        <div class="item-name">قهوة تركي أصلية</div>
-        <div class="item-desc">محمصة بعناية بمذاق شرقي غني</div>
-      </div>
-      <div style="text-align: left;">
-        <div class="item-price">1.5 Pi</div>
-        <button class="btn-select" type="button" onclick="selectDrink('قهوة تركي أصلية', '1.5 Pi')">اختيار</button>
-      </div>
-    </div>
+<div class="tabs">
+<button id="btn-drinks" class="active" onclick="show('drinks')">☕ ركن المشروبات</button>
+<button id="btn-beans" onclick="show('beans')">🫘 ركن البن - كله فاتح</button>
+</div>
 
-    <div class="menu-item">
-      <div>
-        <div class="item-name">إسبريسو مزدوج</div>
-        <div class="item-desc">جرعة مركزة بقوام كريمي كثيف</div>
-      </div>
-      <div style="text-align: left;">
-        <div class="item-price">2.0 Pi</div>
-        <button class="btn-select" type="button" onclick="selectDrink('إسبريسو مزدوج', '2.0 Pi')">اختيار</button>
-      </div>
-    </div>
+<div id="drinks" class="section">
+<div class="card"><div><h3>قهوة تركي</h3><p>على السبرتاية - وش مظبوط</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="pay" onclick="payOne('قهوة تركي',1.5)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>توليفة بابا</h3><p>التوليفة الأصلية</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="pay" onclick="payOne('توليفة بابا مشروب',2)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>إسبريسو مزدوج</h3><p>مركز وقوي</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="pay" onclick="payOne('إسبريسو مزدوج',2)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>لاتيه</h3><p>قهوة + لبن</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="pay" onclick="payOne('لاتيه',2.5)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>كابتشينو</h3><p>رغوة مظبوطة</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="pay" onclick="payOne('كابتشينو',2.5)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>موكا</h3><p>قهوة + شوكولاتة</p></div><div style="text-align:left"><div class="price">3.0 Pi</div><button class="pay" onclick="payOne('موكا',3)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>آيس لاتيه</h3><p>ساقع</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="pay" onclick="payOne('آيس لاتيه',2.5)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>شاي</h3><p>شاي مصري</p></div><div style="text-align:left"><div class="price">1.0 Pi</div><button class="pay" onclick="payOne('شاي',1)">ادفع بـ Pi</button></div></div>
+</div>
 
-    <div class="menu-item">
-      <div>
-        <div class="item-name">لاتيه بالحليب</div>
-        <div class="item-desc">إسبريسو متوازن مع حليب مبخر ناعم</div>
-      </div>
-      <div style="text-align: left;">
-        <div class="item-price">2.5 Pi</div>
-        <button class="btn-select" type="button" onclick="selectDrink('لاتيه بالحليب', '2.5 Pi')">اختيار</button>
-      </div>
-    </div>
+<div id="beans" class="section hidden">
+<div class="note">كل البن عندنا فاتح - بالثمن - 125 جرام</div><br>
+<div class="card"><div><h3>توليفة بابا - بن</h3><p>التوليفة الأصلية - فاتح</p></div><div style="text-align:left"><div class="price">14 Pi</div><button class="pay" onclick="payOne('توليفة بابا بن',14)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>سادة فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">10 Pi</div><button class="pay" onclick="payOne('سادة فاتح',10)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>محوج فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">12 Pi</div><button class="pay" onclick="payOne('محوج فاتح',12)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>برازيلي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">15 Pi</div><button class="pay" onclick="payOne('برازيلي فاتح',15)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>كولومبي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="pay" onclick="payOne('كولومبي فاتح',18)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>إثيوبي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">20 Pi</div><button class="pay" onclick="payOne('إثيوبي فاتح',20)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن يمني فاتح</h3><p>ثمن - 125 جرام - أصلي</p></div><div style="text-align:left"><div class="price">22 Pi</div><button class="pay" onclick="payOne('بن يمني',22)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن بالشوكولاتة</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">16 Pi</div><button class="pay" onclick="payOne('بن بالشوكولاتة',16)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن بالبندق</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">17 Pi</div><button class="pay" onclick="payOne('بن بالبندق',17)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن بالفانيليا</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">16 Pi</div><button class="pay" onclick="payOne('بن بالفانيليا',16)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن بالهيل</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="pay" onclick="payOne('بن بالهيل',18)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن فرنسي</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">19 Pi</div><button class="pay" onclick="payOne('بن فرنسي',19)">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3>بن إسبريسو</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="pay" onclick="payOne('بن إسبريسو',18)">ادفع بـ Pi</button></div></div>
+</div>
 
-    <div id="order-summary" class="order-box">
-      لم يتم اختيار مشروب بعد. اضغط على «اختيار» لتجربة تحديد طلب.
-    </div>
-  </div>
-
-  <script>
-    const statusEl = document.getElementById("status");
-    const loginBtn = document.getElementById("pi-login-btn");
-    const orderSummaryEl = document.getElementById("order-summary");
-    let currentUser = null;
-
-    if (window.Pi) {
-      window.Pi.init({ version: "2.0", sandbox: true });
-    } else {
-      statusEl.textContent = "تعذر تحميل Pi SDK. افتح الصفحة من داخل Pi Browser.";
-    }
-
-    function onIncompletePaymentFound(payment) {
-      statusEl.textContent = "توجد عملية دفع غير مكتملة رقم: " + (payment.identifier || "");
-    }
-
-    function selectDrink(name, price) {
-      const userLabel = currentUser ? " (" + currentUser + ")" : " (زائر / Testnet)";
-      orderSummaryEl.textContent =
-        "المشروب المختار: " + name + " — السعر التجريبي: " + price + userLabel;
-    }
-
-    loginBtn.addEventListener("click", async () => {
-      if (!window.Pi) {
-        statusEl.textContent = "يجب فتح التطبيق من داخل Pi Browser لتفعيل تسجيل الدخول.";
-        return;
-      }
-
-      statusEl.textContent = "جاري الاتصال بحساب Pi...";
-      try {
-        const scopes = ["username"];
-        const authResult = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
-        currentUser = authResult?.user?.username || "مستخدم Pi";
-        statusEl.textContent = "تم تسجيل الدخول بنجاح — أهلاً بك يا " + currentUser;
-      } catch (err) {
-        statusEl.textContent =
-          "لم يكتمل تسجيل الدخول: " + (err?.message || "تحقق من فتح الصفحة داخل Pi Browser");
-      }
+<script>
+function show(t){
+document.getElementById('drinks').classList.toggle('hidden',t!=='drinks');
+document.getElementById('beans').classList.toggle('hidden',t!=='beans');
+document.getElementById('btn-drinks').classList.toggle('active',t==='drinks');
+document.getElementById('btn-beans').classList.toggle('active',t==='beans');
+}
+function onIncompletePayment(p){ console.log(p); }
+async function login(){
+  try{
+    if(!window.Pi){ alert('افتح التطبيق من داخل Pi Browser'); return; }
+    const auth = await window.Pi.authenticate(['username','payments'], onIncompletePayment);
+    document.getElementById('user-name').innerText = 'أهلا بيك يا ' + auth.user.username;
+  }catch(e){ alert('حاول تاني'); }
+}
+async function payOne(name, price){
+  try{
+    if(!window.Pi){ alert('افتح التطبيق من داخل Pi Browser'); return; }
+    const amount = parseFloat(Number(price).toFixed(2));
+    await window.Pi.createPayment({
+      amount: amount,
+      memo: 'طلب من قهوة بابا - ' + name,
+      metadata: { item: name, total: amount }
+    }, {
+      onReadyForServerApproval: function(id){ alert('طلب الدفع اتعمل: ' + id); },
+      onReadyForServerCompletion: function(id, txid){ alert('تم الدفع بنجاح! شكرا ليك'); },
+      onCancel: function(){ alert('لغيت الدفع'); },
+      onError: function(err){ alert('في مشكلة في الدفع: ' + err); }
     });
-  </script>
+  }catch(e){ alert('سجل دخول الأول وبعدين ادفع'); }
+}
+</script>
 </body>
 </html>
+<button onclick="sendReward()" style="padding:12px;background:#6b3f1d;color:white;border-radius:10px">
+Claim 0.1 Test-Pi Reward
+</button>
+
+<script>
+async function sendReward() {
+  const Pi = window.Pi;
+  await Pi.init({ version: "2.0", sandbox: true });
+  await Pi.createPayment({
+    amount: 0.1,
+    memo: "Father's Coffee test reward",
+    metadata: { type: "reward" }
+  }, {
+    onReadyForServerApproval: (id) => console.log(id),
+    onReadyForServerCompletion: (id, txid) => alert("Done! " + txid),
+    onCancel: () => alert("Cancelled"),
+    onError: (e) => alert(e)
+  });
+}
+</script>
