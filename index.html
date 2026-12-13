@@ -15,6 +15,7 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 .lang{position:absolute;top:12px;left:12px;background:#D9B36A;color:#2B1A0E;border:0;padding:7px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
 .login{margin:14px;background:#fff;border:1px solid #E8DCC8;border-radius:14px;padding:14px;text-align:center}
 .login button{background:#2B1A0E;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
+.welcome{margin:14px;background:#FFF3D6;border:1px dashed #B48A2F;border-radius:14px;padding:14px;text-align:center;font-weight:bold;display:none}
 .tabs{display:flex;gap:10px;padding:0 14px}
 .tabs button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#E8DCC8;color:#2B1A0E}
 .tabs button.active{background:#2B1A0E;color:#F5EFE6}
@@ -30,6 +31,14 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 .reward button{background:#6b3f1d;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
 .footer{text-align:center;padding:14px;font-size:12px;color:#7A6A58}
 .footer a{color:#2B1A0E}
+.admin{margin:14px;background:#fff;border:1px solid #E8DCC8;border-radius:14px;padding:14px}
+.admin h2{margin:0 0 10px;text-align:center}
+.stat{display:flex;gap:10px;margin-bottom:10px}
+.stat div{flex:1;background:#F5EFE6;border-radius:10px;padding:10px;text-align:center;font-weight:bold}
+.order{border:1px solid #E8DCC8;border-radius:10px;padding:10px;margin-bottom:8px}
+.order button{padding:7px 10px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-left:5px}
+.btn-ready{background:#D9B36A;color:#2B1A0E}
+.btn-done{background:#2B1A0E;color:#fff}
 </style>
 </head>
 <body>
@@ -39,6 +48,9 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <p data-ar="قهوة بابا" data-en="Father's Coffee">قهوة بابا</p>
 <div class="pi">Pi Testnet</div>
 </div>
+
+<div id="welcome-box" class="welcome"></div>
+
 <div class="login">
 <div id="user-name" data-ar="سجل دخولك عشان تطلب" data-en="Login to order">سجل دخولك عشان تطلب</div>
 <button onclick="login()" data-ar="تسجيل الدخول عبر Pi" data-en="Login with Pi">تسجيل الدخول عبر Pi</button>
@@ -71,15 +83,34 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <div data-ar="جرب الدفع التجريبي - للـ Testnet فقط" data-en="Try Test Payment - Testnet Only">جرب الدفع التجريبي - للـ Testnet فقط</div><br>
 <button onclick="sendReward()" data-ar="Claim 0.1 Test-Pi Reward" data-en="Claim 0.1 Test-Pi Reward">Claim 0.1 Test-Pi Reward</button>
 </div>
-<div class="footer"><a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></div>
+
+<div id="admin-box" class="admin hidden">
+<h2>لوحة تحكم - قهوة بابا ☕</h2>
+<div class="stat"><div id="stat-count">0 طلب</div><div id="stat-total">0 Pi</div><div id="stat-new">0 جديد</div></div>
+<div id="orders-list"></div>
+<button onclick="clearOrders()" style="background:#c00;color:#fff;border:0;padding:10px;width:100%;border-radius:10px;font-weight:bold">مسح كل الطلبات</button>
+</div>
+
+<div class="footer"><a href="/privacy">Privacy</a> | <a href="/terms">Terms</a> | <a href="javascript:void(0)" onclick="openAdmin()">الإدارة</a></div>
 <script>
 let curLang = 'ar';
+let currentUser = localStorage.getItem('fc_user') || '';
+function showWelcome(){
+  if(currentUser){
+    let box = document.getElementById('welcome-box');
+    box.style.display = 'block';
+    box.innerText = curLang==='ar' ? 'أهلاً بيك يا ' + currentUser + ' ☕ نورت قهوة بابا' : 'Welcome ' + currentUser + ' ☕ to Father\'s Coffee';
+    document.getElementById('user-name').innerText = curLang==='ar' ? 'أهلا بيك يا ' + currentUser : 'Welcome ' + currentUser;
+  }
+}
+showWelcome();
 function toggleLang(){
   curLang = curLang === 'ar' ? 'en' : 'ar';
   document.documentElement.lang = curLang;
   document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
   document.querySelector('.lang').innerText = curLang === 'ar' ? 'English' : 'عربي';
   document.querySelectorAll('[data-ar]').forEach(el => { el.innerText = curLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en'); });
+  showWelcome();
 }
 function show(t){
 document.getElementById('drinks').classList.toggle('hidden',t!=='drinks');
@@ -92,9 +123,38 @@ async function login(){
   try{
     if(!window.Pi){ alert(curLang==='ar' ? 'افتح التطبيق من داخل Pi Browser' : 'Open in Pi Browser'); return; }
     const auth = await window.Pi.authenticate(['username','payments'], onIncompletePayment);
-    document.getElementById('user-name').innerText = curLang==='ar' ? 'أهلا بيك يا ' + auth.user.username : 'Welcome ' + auth.user.username;
+    currentUser = auth.user.username;
+    localStorage.setItem('fc_user', currentUser);
+    showWelcome();
   }catch(e){ alert(curLang==='ar' ? 'حاول تاني' : 'Try again'); }
 }
+function getOrders(){ try{ return JSON.parse(localStorage.getItem('fc_orders')||'[]'); }catch(e){ return []; } }
+function saveOrder(name, price, txid){
+  let orders = getOrders();
+  orders.unshift({ user: currentUser || 'زائر', item: name, price: price, txid: txid || '', date: new Date().toLocaleString('ar-EG'), status: 'جديد' });
+  localStorage.setItem('fc_orders', JSON.stringify(orders));
+}
+function openAdmin(){
+  let p = prompt('كلمة سر الإدارة:');
+  if(p === 'baba123'){
+    document.getElementById('admin-box').classList.remove('hidden');
+    renderAdmin();
+    window.scrollTo(0, document.getElementById('admin-box').offsetTop);
+  } else if(p !== null){ alert('كلمة السر غلط'); }
+}
+function renderAdmin(){
+  let orders = getOrders();
+  let total = orders.reduce((s,o)=> s + Number(o.price||0), 0);
+  let news = orders.filter(o=> o.status==='جديد').length;
+  document.getElementById('stat-count').innerText = orders.length + ' طلب';
+  document.getElementById('stat-total').innerText = total + ' Pi';
+  document.getElementById('stat-new').innerText = news + ' جديد';
+  let list = document.getElementById('orders-list');
+  if(orders.length===0){ list.innerHTML = '<p style="text-align:center">لسه مفيش طلبات</p>'; return; }
+  list.innerHTML = orders.map((o,i)=> '<div class="order"><b>'+o.item+'</b> - '+o.price+' Pi<br>العميل: '+o.user+' | '+o.status+'<br><small>'+o.date+'</small><br><button class="btn-ready" onclick="setStatus('+i+',\'تم التجهيز\')">تم التجهيز</button><button class="btn-done" onclick="setStatus('+i+',\'تم التوصيل\')">تم التوصيل</button></div>').join('');
+}
+function setStatus(i, st){ let orders=getOrders(); orders[i].status=st; localStorage.setItem('fc_orders', JSON.stringify(orders)); renderAdmin(); }
+function clearOrders(){ if(confirm('تمسح كل الطلبات؟')){ localStorage.removeItem('fc_orders'); renderAdmin(); } }
 async function payOne(name, price){
   try{
     if(!window.Pi){ alert('Open in Pi Browser'); return; }
@@ -105,6 +165,7 @@ async function payOne(name, price){
       },
       onReadyForServerCompletion: async function(id, txid){
         await fetch('/api/complete', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id, txid: txid }) });
+        saveOrder(name, amount, txid);
         alert(curLang==='ar' ? 'تم الدفع بنجاح! شكرا ليك' : 'Payment successful! Thank you');
       },
       onCancel: function(){ alert('Cancelled'); },
