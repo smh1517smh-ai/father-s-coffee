@@ -48,9 +48,9 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <p data-ar="قهوة بابا" data-en="Father's Coffee">قهوة بابا</p>
 <div class="pi">Pi Testnet</div>
 </div>
-
+​
 <div id="welcome-box" class="welcome"></div>
-
+​
 <div class="login">
 <div id="user-name" data-ar="سجل دخولك عشان تطلب" data-en="Login to order">سجل دخولك عشان تطلب</div>
 <button onclick="login()" data-ar="تسجيل الدخول عبر Pi" data-en="Login with Pi">تسجيل الدخول عبر Pi</button>
@@ -83,14 +83,14 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <div data-ar="جرب الدفع التجريبي - للـ Testnet فقط" data-en="Try Test Payment - Testnet Only">جرب الدفع التجريبي - للـ Testnet فقط</div><br>
 <button onclick="sendReward()" data-ar="Claim 0.1 Test-Pi Reward" data-en="Claim 0.1 Test-Pi Reward">Claim 0.1 Test-Pi Reward</button>
 </div>
-
+​
 <div id="admin-box" class="admin hidden">
 <h2>لوحة تحكم - قهوة بابا ☕</h2>
 <div class="stat"><div id="stat-count">0 طلب</div><div id="stat-total">0 Pi</div><div id="stat-new">0 جديد</div></div>
 <div id="orders-list"></div>
 <button onclick="clearOrders()" style="background:#c00;color:#fff;border:0;padding:10px;width:100%;border-radius:10px;font-weight:bold">مسح كل الطلبات</button>
 </div>
-
+​
 <div class="footer"><a href="/privacy">Privacy</a> | <a href="/terms">Terms</a> | <a href="javascript:void(0)" onclick="openAdmin()">الإدارة</a></div>
 <script>
 let curLang = 'ar';
@@ -126,6 +126,7 @@ async function login(){
     currentUser = auth.user.username;
     localStorage.setItem('fc_user', currentUser);
     showWelcome();
+    document.getElementById('user-name').innerText += ' | UID: ' + auth.user.uid;
   }catch(e){ alert(curLang==='ar' ? 'حاول تاني' : 'Try again'); }
 }
 function getOrders(){ try{ return JSON.parse(localStorage.getItem('fc_orders')||'[]'); }catch(e){ return []; } }
