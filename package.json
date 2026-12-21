@@ -1,4 +1,3 @@
-
 {
   "name": "father-s-coffee",
   "private": true,
@@ -6,3 +5,9 @@
   "dependencies": {
     "@stellar/stellar-sdk": "^16.4.1"
   }
+}
+
+خد بالك من آخر سطرين، لازم يبقوا قوسين ورا بعض كده:
+
+  }
+}
