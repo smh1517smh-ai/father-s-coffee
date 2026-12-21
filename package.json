@@ -1,0 +1,8 @@
+
+{
+  "name": "father-s-coffee",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^16.4.1"
+  }
