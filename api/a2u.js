@@ -30,7 +30,14 @@ export default async function handler(req, res) {
       if (openRes.ok) {
         const openBody = await openRes.json();
         for (const p of openBody.incomplete_server_payments || []) {
-          if (!p.transaction) {
+          const tx = p.transaction && p.transaction.txid ? p.transaction.txid : null;
+          if (tx) {
+            await fetch(PI_API + '/payments/' + p.identifier + '/complete', {
+              method: 'POST',
+              headers: piHeaders,
+              body: JSON.stringify({ txid: tx })
+            }).catch(() => {});
+          } else {
             await fetch(PI_API + '/payments/' + p.identifier + '/cancel', { method: 'POST', headers: piHeaders }).catch(() => {});
           }
         }
