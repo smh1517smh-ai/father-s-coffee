@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     }
     const uid = String(req.query.uid || '').trim();
     if (!uid) return res.status(400).json({ error: 'uid is required' });
-    const amount = Number(req.query.amount || '0.01');
+    const amount = Number(req.query.amount || '1');
     if (!(amount > 0)) return res.status(400).json({ error: 'amount must be a positive number' });
     const apiKey = process.env.PI_API_KEY;
     const seed = process.env.PI_APP_WALLET_SEED;
@@ -30,16 +30,7 @@ export default async function handler(req, res) {
       if (openRes.ok) {
         const openBody = await openRes.json();
         for (const p of openBody.incomplete_server_payments || []) {
-          const tx = p.transaction && p.transaction.txid ? p.transaction.txid : null;
-          if (tx) {
-            await fetch(PI_API + '/payments/' + p.identifier + '/complete', {
-              method: 'POST',
-              headers: piHeaders,
-              body: JSON.stringify({ txid: tx })
-            }).catch(() => {});
-          } else {
-            await fetch(PI_API + '/payments/' + p.identifier + '/cancel', { method: 'POST', headers: piHeaders }).catch(() => {});
-          }
+          await fetch(PI_API + '/payments/' + p.identifier + '/cancel', { method: 'POST', headers: piHeaders }).catch(() => {});
         }
       }
     } catch (e) {
@@ -96,7 +87,7 @@ export default async function handler(req, res) {
         })
       : StellarSdk.Operation.createAccount({
           destination: destination,
-          startingBalance: Math.max(amount, MIN_CREATE_BALANCE).toFixed(7)
+          startingBalance: amount.toFixed(7)
         });
     const tx = new StellarSdk.TransactionBuilder(sourceAccount, {
       fee: String(baseFee),
