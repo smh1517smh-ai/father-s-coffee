@@ -122,7 +122,7 @@ function onIncompletePayment(p){ console.log(p); }
 async function login(){
   try{
     if(!window.Pi){ alert(curLang==='ar' ? 'افتح التطبيق من داخل Pi Browser' : 'Open in Pi Browser'); return; }
-    const auth = await window.Pi.authenticate(['username','payments'], onIncompletePayment);
+    const auth = await window.Pi.authenticate(['username','payments','wallet_address'], onIncompletePayment);
     currentUser = auth.user.username;
     localStorage.setItem('fc_user', currentUser);
     showWelcome();
